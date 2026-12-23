@@ -4,7 +4,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-
 NUMERIC_COLUMNS = [
     "time_seconds",
     "heart_rate_bpm",
@@ -31,9 +30,7 @@ def clean_vitals(input_path: Path) -> pd.DataFrame:
     required_columns = {"patient_id", *NUMERIC_COLUMNS}
     missing_columns = sorted(required_columns.difference(df.columns))
     if missing_columns:
-        raise ValueError(
-            "Missing required columns: " + ", ".join(missing_columns)
-        )
+        raise ValueError("Missing required columns: " + ", ".join(missing_columns))
 
     for column in NUMERIC_COLUMNS:
         df[column] = pd.to_numeric(df[column], errors="coerce")
@@ -53,8 +50,7 @@ def clean_vitals(input_path: Path) -> pd.DataFrame:
         "pulse_rate_bpm",
     ] = np.nan
     df.loc[
-        df["respiratory_rate_bpm"].le(2)
-        | df["respiratory_rate_bpm"].gt(60),
+        df["respiratory_rate_bpm"].le(2) | df["respiratory_rate_bpm"].gt(60),
         "respiratory_rate_bpm",
     ] = np.nan
     df.loc[
@@ -69,7 +65,7 @@ def clean_vitals(input_path: Path) -> pd.DataFrame:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
+    parser = argparse.ArgumefntParser(
         description="Clean and standardize BIDMC vital-sign data."
     )
     parser.add_argument(
@@ -97,10 +93,7 @@ def main() -> None:
         raise SystemExit(f"Error: {exc}") from exc
     args.output.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.output, index=False)
-    print(
-        f"Cleaned dataset saved: {df.shape[0]} rows, "
-        f"{df.shape[1]} columns."
-    )
+    print(f"Cleaned dataset saved: {df.shape[0]} rows, " f"{df.shape[1]} columns.")
 
 
 if __name__ == "__main__":
