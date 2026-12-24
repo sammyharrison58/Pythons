@@ -1,0 +1,7 @@
+patient_id,time_seconds,heart_rate_bpm,pulse_rate_bpm,respiratory_rate_bpm,spo2_percent
+demo-001,0,72.0,70.0,16.0,98.0
+demo-001,60,74.0,72.0,18.0,97.0
+demo-001,120,76.0,74.0,19.0,96.0
+demo-001,180,78.0,76.0,20.0,96.0
+demo-002,0,64.0,63.0,14.0,99.0
+demo-002,60,65.0,64.0,15.0,98.0

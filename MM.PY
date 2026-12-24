@@ -65,7 +65,7 @@ def clean_vitals(input_path: Path) -> pd.DataFrame:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumefntParser(
+    parser = argparse.ArgumentParser(
         description="Clean and standardize BIDMC vital-sign data."
     )
     parser.add_argument(
