@@ -9,3 +9,4 @@ class animal:
 animal1 = animal("cow")
 print(f"{animal1.name} is eating")
 print("Nice!!")
+print("Nice!!")
